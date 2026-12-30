@@ -398,11 +398,11 @@ def test_v121_a_blocked_file_gets_a_plain_line_naming_smart_app_control_and_the_
     assert "Unblock-File -ErrorAction SilentlyContinue" in code  # and it unblocks its own folder first
 
 
-def test_v121_guide_says_what_cmd_does_to_odd_characters():
-    guide = (ROOT / "docs" / "guide.md").read_text(encoding="utf-8")
-    assert "`keybox` is a `.cmd` file" in guide and "%NAME%" in guide
-    assert '-I -m keybox run -- <command>' in guide
-    assert "An Application Control policy has blocked this file" in guide
+def test_v121_reference_says_what_cmd_does_to_odd_characters():
+    reference = (ROOT / "docs" / "reference.md").read_text(encoding="utf-8")
+    assert "`keybox` is a `.cmd` file" in reference and "%NAME%" in reference
+    assert '-I -m keybox run -- <command>' in reference
+    assert "An Application Control policy has blocked this file" in reference
 
 
 # --- repair 8: the uninstaller stops if the AI tools' settings can't be put back -----------------

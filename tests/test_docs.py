@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 SECURITY = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
 AGENTS = (ROOT / "docs" / "agents.md").read_text(encoding="utf-8")
+REFERENCE = (ROOT / "docs" / "reference.md").read_text(encoding="utf-8")
 GUIDE = (ROOT / "docs" / "guide.md").read_text(encoding="utf-8")
+DESIGN = (ROOT / "docs" / "design.md").read_text(encoding="utf-8")
 ISSUES = (ROOT / "KNOWN-ISSUES.md").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "scripts" / "acceptance_windows.ps1").read_text(encoding="ascii")
 
@@ -24,16 +26,16 @@ def test_h3_security_md_warns_about_a_second_or_unexpected_hello_prompt():
 
 
 def test_m5_no_document_or_script_mentions_the_removed_recovery_flag():
-    for name, text in (("README", README), ("guide", GUIDE), ("SECURITY", SECURITY), ("agents", AGENTS), ("script", SCRIPT)):
+    for name, text in (("README", README), ("guide", GUIDE), ("reference", REFERENCE), ("design", DESIGN), ("SECURITY", SECURITY), ("agents", AGENTS), ("script", SCRIPT)):
         assert "--recovery" not in text, name
-    assert "keybox init --repair-hello" in GUIDE and "You only" in GUIDE
+    assert "keybox init --repair-hello" in REFERENCE and "You only" in REFERENCE
 
 
 def test_m4_and_m6_and_h1_are_explained_to_the_user():
-    assert "kind `password`" in GUIDE and "not covered by the guard" in SECURITY
-    assert ".cmd" in GUIDE and "cmd.exe" in SECURITY
-    assert "is for you only" in GUIDE
-    assert "Only one Key Box window can be open at a time" in GUIDE
+    assert "kind `password`" in REFERENCE and "not covered by the guard" in SECURITY
+    assert ".cmd" in REFERENCE and "cmd.exe" in SECURITY
+    assert "is for you only" in REFERENCE
+    assert "Only one Key Box window can be open at a time" in REFERENCE
 
 
 def test_agents_are_told_which_commands_are_not_for_them():
@@ -104,7 +106,7 @@ def test_v12_json_format_is_documented_field_by_field():
                   "time", "action", "result", "agent", "keys", "folder",
                   "which", "date", "status", "threshold", "new_thresholds", "message"):
         assert f"| `{field}` |" in doc, field
-    assert "docs/json.md" in README and "(json.md)" in GUIDE and "`--json` output" in SECURITY
+    assert "docs/json.md" in README and "(json.md)" in REFERENCE and "`--json` output" in SECURITY
 
 
 def test_v12_agents_are_told_to_read_the_line_not_only_the_exit_code():
@@ -232,21 +234,21 @@ def test_the_exit_codes_in_the_docs_are_the_codes_in_the_code():
     """A no, silence, a cancelled Hello and an agent refusal (chunk 5)."""
     from keybox import errors
 
-    assert f"| {errors.EXIT_DENIED} | `keybox: denied: you said no" in GUIDE
-    assert f"| {errors.EXIT_NO_ANSWER} | `keybox: no answer, so nothing was released.`" in GUIDE
-    assert f"| {errors.EXIT_UNLOCK_FAILED} | `keybox: Windows Hello failed or was cancelled.`" in GUIDE
-    assert f"| {errors.EXIT_ERROR} | `keybox: ... is for you only" in GUIDE
+    assert f"| {errors.EXIT_DENIED} | `keybox: denied: you said no" in REFERENCE
+    assert f"| {errors.EXIT_NO_ANSWER} | `keybox: no answer, so nothing was released.`" in REFERENCE
+    assert f"| {errors.EXIT_UNLOCK_FAILED} | `keybox: Windows Hello failed or was cancelled.`" in REFERENCE
+    assert f"| {errors.EXIT_ERROR} | `keybox: ... is for you only" in REFERENCE
     assert errors.not_for_agents("Claude Code", "keybox edit X").code == errors.EXIT_ERROR
     assert f"`keybox: denied` (exit code {errors.EXIT_DENIED})" in AGENTS
     assert f"`keybox: no answer` (exit code {errors.EXIT_NO_ANSWER})" in AGENTS
     assert f"cancelled` is exit code {errors.EXIT_UNLOCK_FAILED}" in AGENTS
     assert f"\"is for you only\" (exit code {errors.EXIT_ERROR})" in AGENTS
-    assert "100 seconds" in AGENTS and "100 seconds" in GUIDE and "60 seconds" not in GUIDE
+    assert "100 seconds" in AGENTS and "100 seconds" in REFERENCE and "60 seconds" not in REFERENCE
 
 
 def test_no_dashes_in_the_docs():
     """Chunk 5 rule: no em-dash or en-dash in any doc."""
-    docs = {"README.md": README, "docs/guide.md": GUIDE, "KNOWN-ISSUES.md": ISSUES, "SECURITY.md": SECURITY, "docs/agents.md": AGENTS,
+    docs = {"README.md": README, "docs/guide.md": GUIDE, "docs/reference.md": REFERENCE, "docs/design.md": DESIGN, "KNOWN-ISSUES.md": ISSUES, "SECURITY.md": SECURITY, "docs/agents.md": AGENTS,
             "docs/day-one.md": (ROOT / "docs" / "day-one.md").read_text(encoding="utf-8")}
     assert {name: text.count("\u2014") + text.count("\u2013") for name, text in docs.items()
             if "\u2014" in text or "\u2013" in text} == {}

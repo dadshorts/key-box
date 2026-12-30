@@ -625,7 +625,7 @@ if ($script:ShimPath -ne "") {
     $echoed = Invoke-Tool $script:ShimPath @("add", $sent) $script:Proj
     Say ("     info  X4  sent through keybox.cmd:  " + $sent)
     Say ("     info  X4  what keybox received:     " + $echoed.Err.Trim())
-    Say "     info  X4  (cmd.exe fills in %NAME% and can drop ^ . That is expected; see docs\guide.md.)"
+    Say "     info  X4  (cmd.exe fills in %NAME% and can drop ^ . That is expected; see docs\reference.md.)"
 }
 
 Say ""

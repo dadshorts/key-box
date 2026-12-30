@@ -89,7 +89,7 @@ def every_launcher():
     yield "the old-key watcher", (ROOT / "src/keybox/keyflows.py").read_text(encoding="utf-8")
     yield "the keybox command", (ROOT / "install.ps1").read_text(encoding="utf-8")
     yield "the uninstaller", (ROOT / "scripts/uninstall.ps1").read_text(encoding="utf-8")
-    yield "the guide's command", (ROOT / "docs" / "guide.md").read_text(encoding="utf-8")
+    yield "the reference's command", (ROOT / "docs" / "reference.md").read_text(encoding="utf-8")
 
 
 def test_every_launcher_ignores_python_settings_from_the_terminal():

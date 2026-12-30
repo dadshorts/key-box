@@ -1,26 +1,46 @@
 # Key Box
 
-A locked box on your Windows PC for the API keys your AI coding tools use.
+One locked place on your Windows PC for the API keys your apps and AI coding tools use. No command gets a key until you say yes.
 
-Your AI asks for a key. Key Box shows you one sentence: who is asking, which key, what will run, and in which folder. You approve with Windows Hello, and only that command gets the key. (Key Box works out who is asking from program names. That is a hint, not proof.)
+## The problem
 
-> **Early release, 1.3.0.** Until now it has been used on one person's PC. [What hasn't been tested](KNOWN-ISSUES.md) is written down. For every key you put in, know how to make a new one.
+> I built this because I was tired of hunting for API keys in my notepad app, and wasting time finding, replacing and updating keys before I could test or deploy an app.
 
-**Windows 11 today. A Linux version is in development and isn't ready to use.**
+Keys scattered in notes and files are also easy to leak. An API key works like a password: whoever has it can use a paid service in your name, and on your bill. Most projects keep their keys in `.env`, a plain text file. AI coding tools like Claude Code read files and run commands in that same folder. So a key can easily end up in a chat, on GitHub, or in a command you never noticed.
 
-**Only for tools that run on this PC.** Cloud agents and other computers can't reach Key Box, so they need keys of their own.
+## What Key Box does
 
-## What it does
+1. **It keeps every key in one place.** Save a key once, and use it in any project on this PC. To swap it, say "Replace my OpenAI key." Every project that uses it gets the new one.
+2. **It locks the key away.** The key is encrypted in the box. Your project's `.env` holds only its name: `OPENAI_API_KEY=keybox:OPENAI_API_KEY`.
+3. **It asks you, every time.** When your AI needs a key, a window says who is asking, which key, what will run and where:
 
-- **Keys stay out of your files.** Your project's `.env` holds a line like `OPENAI_API_KEY=keybox:OPENAI_API_KEY`. The key itself is encrypted in the box.
-- **You say yes each time.** Every command that uses a key needs its own yes with Windows Hello.
-- **You never paste a key into a chat.** Key Box opens its own window for that.
-- **It catches common accidents.** If a command prints a key, your AI sees `****`. A check in git stops a commit that contains a key.
-- **It reminds you.** Every key has a date. A notice comes 14, 7 and 1 days before it.
+   > Claude Code wants OPENAI_API_KEY to run npm run dev in corner-bookshop.
 
-Your keys are stored only on this PC. After setup, Key Box goes online only to test a key, and only after your yes. The installer downloads one build tool, setuptools, from PyPI, Python's package site.
+4. **You approve with your PIN or fingerprint** (Windows Hello). Only that command gets the key. Press Esc and nothing runs.
+5. **It catches accidents.** If the command prints the key, your AI sees `****`. If a commit contains the key, a git check stops it.
 
-Key Box stops accidents. It can't stop malware that already runs under your Windows account, and once you approve a command, that command can do anything with the key. [SECURITY.md](SECURITY.md) lists what is covered and what isn't.
+You never paste a key into a chat, because Key Box opens its own window for it. It also reminds you when a key is due to be replaced, 14, 7 and 1 days before.
+
+## What it can't do
+
+- **It stops accidents, not malware.** Once you approve a command, that command can do anything with the key. A harmful program already running under your Windows account isn't stopped.
+- **It only works for tools that run on this PC.** Cloud agents and other computers can't reach Key Box, so they need keys of their own.
+- **It works on Windows 11 today.** A Linux version is in development and isn't ready to use.
+- **It's an early release, 1.3.0.** It has been used on one person's PC. For every key you put in, know how to make a new one.
+- **The name in the window is a hint, not proof.** Key Box works out who is asking from program names.
+
+Your keys are stored only on this PC. After setup, Key Box goes online only to test a key, and only after your yes.
+
+## Where to read more
+
+| You want | Read |
+|---|---|
+| To install it and add a key | [The five steps below](#from-download-to-your-first-key) |
+| Short steps for each job | [docs/guide.md](docs/guide.md) |
+| How it works, and why we built it this way | [docs/design.md](docs/design.md) |
+| What is protected and what isn't, in full | [SECURITY.md](SECURITY.md) |
+| What isn't tested or fixed yet | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) |
+| Every command, setting and error message | [docs/reference.md](docs/reference.md) |
 
 ## From download to your first key
 
@@ -47,7 +67,7 @@ Get-ChildItem -Recurse | Unblock-File
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-It prints each step and ends with `DONE`. The first install can take a few minutes, because it downloads its build tool, and Python too if python.org's install manager hasn't yet. It needs no administrator rights.
+It prints each step and ends with `DONE`. The first install can take a few minutes, because it downloads one build tool, setuptools, from PyPI, Python's package site, and Python too if python.org's install manager hasn't yet. It needs no administrator rights.
 
 ### 3. Set up
 
@@ -96,8 +116,7 @@ Read the sentence. If it's right, approve with Windows Hello. If it isn't, press
 ## After that
 
 - **Replace or remove a key:** "Replace my OpenAI key." "Remove my OpenAI key."
-- **Move keys out of a `.env` you already have:** [docs/guide.md](docs/guide.md#moving-keys-out-of-a-env-file)
-- **Every command, setting and error message:** [docs/guide.md](docs/guide.md)
+- **Move keys out of a `.env` you already have:** [docs/guide.md](docs/guide.md#move-keys-out-of-a-env-file)
 - **One page for someone who already has it installed:** [docs/day-one.md](docs/day-one.md)
 
 **Update:** download the new version and do step 2 again. Your keys stay where they are. Key Box doesn't check for updates.
