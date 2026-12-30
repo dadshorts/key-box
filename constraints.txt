@@ -1,0 +1,9 @@
+# The exact versions Key Box 1.3.0 was tested with, down to the packages these bring in.
+# install.ps1 uses this file, so the private venv gets this tested set:
+#     pip install -c constraints.txt .
+# pyproject.toml itself only asks for compatible ranges, and on Windows for no package at all.
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12
+psutil==7.2.2
+pytest==9.1.1

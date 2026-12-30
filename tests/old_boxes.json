@@ -1,0 +1,177 @@
+{
+ "words": "made up words for an old box",
+ "keys": {
+  "OPENAI_API_KEY": "sk-test-FAKE-0123456789abcdefghijklmnop",
+  "DATABASE_URL": "postgres://app:p4ss-FAKE-w0rd@db.example.test:5432/app"
+ },
+ "boxes": {
+  "1.2": {
+   "files": {
+    "meta.json": {
+     "format": 1,
+     "vault_id": "7de0a9b934c4ca08",
+     "created": "2026-12-29",
+     "entries": {
+      "DATABASE_URL": {
+       "kind": "other",
+       "expires": null,
+       "replace_by": "2027-06-27",
+       "added": "2026-12-29",
+       "last_used": null,
+       "notes": "",
+       "warned": [],
+       "folders": [],
+       "guarded": true
+      },
+      "OPENAI_API_KEY": {
+       "kind": "other",
+       "expires": null,
+       "replace_by": "2027-06-27",
+       "added": "2026-12-29",
+       "last_used": null,
+       "notes": "",
+       "warned": [],
+       "folders": [],
+       "guarded": true
+      }
+     }
+    },
+    "vault.kbx": {
+     "format": 1,
+     "vault_id": "7de0a9b934c4ca08",
+     "wraps": {
+      "hello": {
+       "credential": "keybox-7de0a9b934c4ca08",
+       "challenge": "iWcJZMYeifbM4JmDVt61kccaFCFk7cP4NTsTt4+1OH8=",
+       "salt": "wZyv/h2J6DJDWqPr8s4N6g==",
+       "nonce": "LuXA22vUBIQG/Xbe",
+       "wrapped": "NrNufwqs0kqXesvPyaFFZim8U/tuULXZ4GoTVGD8cbG1LkruVE60R1r2UkVUvfRQ"
+      },
+      "recovery": {
+       "kdf": "scrypt",
+       "n": 131072,
+       "r": 8,
+       "p": 1,
+       "salt": "/xNCAGxwAvcVdpIcGYnJvA==",
+       "nonce": "1u0VtsrVMnND9Dux",
+       "wrapped": "Hsa92hsBLFR9sh2tHShgVyhk9SeBtmRiXi0pz3yQQXtflSO+Y9gej+fdfPShJBew"
+      }
+     },
+     "entries": {
+      "DATABASE_URL": {
+       "nonce": "P8AYhLNAjn/MEHRx",
+       "ct": "mjs2xnnULzcoi4hU4jM1NIcn5O1fofYN/Ctz9Wj7O9+u9TlbSMUUpaLf98YyJO50sr8co2djZuk/ri8JJu0qZlmGpKGw1Q=="
+      },
+      "OPENAI_API_KEY": {
+       "nonce": "mscQJ/si6toSvwVF",
+       "ct": "G2l1ugB4nDGjXNlt3yVQXEJHEavp5Vd/OG+0R1TxmI90eVyOfkafrCmciqskAeADu3nqPGu6/g=="
+      }
+     }
+    },
+    "guard.idx": {
+     "format": 1,
+     "salt": "p8lcfKYL4jSYHiRXAvkQXo6rwrqkxqY8eU5Ys0Q5S9Y=",
+     "hashes": {
+      "OPENAI_API_KEY": "6d853c9fc332de64a645aa9871caed8447c11ed863e7576e9e69906f0c4b0312",
+      "DATABASE_URL": "32ebb99934c5d0350f60ef95c7348a400e1738fa69505bedf684429970908c15"
+     }
+    }
+   },
+   "fake-tpm.json": {
+    "keybox-7de0a9b934c4ca08": "6f895a58594b98ac6fb86cfb5f2cc7210871f6d86f4eb4ec6f3e69c55b70f88b"
+   }
+  },
+  "1.3-before": {
+   "files": {
+    "meta.json": {
+     "format": 1,
+     "vault_id": "b40533cf9b128613",
+     "created": "2026-12-29",
+     "entries": {
+      "DATABASE_URL": {
+       "kind": "other",
+       "expires": null,
+       "replace_by": "2027-06-27",
+       "added": "2026-12-29",
+       "last_used": null,
+       "notes": "",
+       "warned": [],
+       "folders": [
+        "c:\\users\\sam\\proj"
+       ],
+       "guarded": true,
+       "programs": {
+        "c:\\users\\sam\\proj": []
+       },
+       "tested": "can't check"
+      },
+      "OPENAI_API_KEY": {
+       "kind": "other",
+       "expires": null,
+       "replace_by": "2027-06-27",
+       "added": "2026-12-29",
+       "last_used": null,
+       "notes": "",
+       "warned": [],
+       "folders": [
+        "c:\\users\\sam\\proj"
+       ],
+       "guarded": true,
+       "programs": {
+        "c:\\users\\sam\\proj": []
+       },
+       "service": "openai",
+       "tested": "not tested"
+      }
+     },
+     "seen": {
+      "c:\\users\\sam\\proj": []
+     }
+    },
+    "vault.kbx": {
+     "format": 1,
+     "vault_id": "b40533cf9b128613",
+     "wraps": {
+      "hello": {
+       "credential": "keybox-b40533cf9b128613",
+       "challenge": "FuBU6hhexlFNpiF/OQyuSWJqc2XiWPkrtfMb7AIyGPM=",
+       "salt": "m6vluLOSpxebfHYacl5nBg==",
+       "nonce": "546ksZyjbLtts4VN",
+       "wrapped": "L3z43AZbXkLwTxoUyNTPnuRZMBnUDcHC9w504WXJMJLkmesOiA8FDcLJab3AaBrH"
+      },
+      "recovery": {
+       "kdf": "scrypt",
+       "n": 131072,
+       "r": 8,
+       "p": 1,
+       "salt": "1QfMGVds1cXBqqo5yXiz7A==",
+       "nonce": "J/TFf48oADHbIb3x",
+       "wrapped": "ptseP2vPwI027DJbXniCaFm8eaaZI47C8Ci1egjlrnS7C4HiGFxEPnDKtdGqwa5t"
+      }
+     },
+     "entries": {
+      "DATABASE_URL": {
+       "nonce": "qsSozYjZBl2Vm61Q",
+       "ct": "N8LdToYxl+l6lM2RbB+qlqtZIOy1n6Zr5OAIAbhcoj39fkdwvVan3lU+V/Tv/zbh8lyTuhGEEI7RMqhlHi4aro7PfvJidw=="
+      },
+      "OPENAI_API_KEY": {
+       "nonce": "asEIz0JE39m1ASwQ",
+       "ct": "1uYx8pg46OvyJohk1vxiDsx1NUOquNKaXrEG4JuapMx0BPFhdywolcj7LVxjNdmeY1jGD1aleA=="
+      }
+     }
+    },
+    "guard.idx": {
+     "format": 1,
+     "salt": "JhKCDzshWpvrM/YRPRiHa4rpsqz5/yIgYrJ+I5qwo/M=",
+     "hashes": {
+      "OPENAI_API_KEY": "ff3fd4f7591cd5976f4a6fe3d6fea334a0b580a2177091ff5782961ddf97347c",
+      "DATABASE_URL": "f1e3534a3eeaca90313622d15ececc8a159d667b74f24604d2a87a73464820b2"
+     }
+    }
+   },
+   "fake-tpm.json": {
+    "keybox-b40533cf9b128613": "c1cb86e2fe7525869418a53cf6cc021c0159c60dc4425eec5de9f69d1c11ee21"
+   }
+  }
+ }
+}

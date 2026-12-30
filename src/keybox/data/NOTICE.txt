@@ -1,0 +1,1 @@
+eff_large_wordlist.txt: EFF Large Wordlist for Passphrases, Electronic Frontier Foundation (eff.org), CC BY 3.0 US.

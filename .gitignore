@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+.env*
+!.env*.example
+
+# Never commit a box, its backups or its log
+*.env
+*.kbx
+*.bak
+*.log
+*.idx
+meta.json
+*.zip

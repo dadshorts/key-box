@@ -1,0 +1,100 @@
+# Can a stranger install and use Key Box on a clean Windows PC, from the README alone?
+# Made-up keys only. Windows Hello is played by tests/stranger/stand_in.py: these machines have no PIN.
+name: Clean Windows
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clean-windows-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: powershell
+
+jobs:
+  walk:
+    name: ${{ matrix.how }}, ${{ matrix.os }}, Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, how: zip, python: "3.13"}
+          - {os: windows-latest, how: fork, python: "3.14"}
+          - {os: windows-latest, how: fork, python: "3.15"}
+          - {os: windows-latest, how: click, python: "3.12"}
+          - {os: windows-11-arm, how: click, python: "3.15"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "${{ matrix.python }}"}
+      - name: Get Key Box the way a stranger does
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          if ("${{ matrix.how }}" -eq "fork") { exit 0 }
+          cmd /c "gh api repos/$env:GITHUB_REPOSITORY/zipball/$env:GITHUB_SHA > $env:RUNNER_TEMP\keybox.zip"
+      - name: Walk through the README
+        run: |
+          $from = "$env:RUNNER_TEMP\keybox.zip"
+          if ("${{ matrix.how }}" -eq "fork") { $from = $env:GITHUB_WORKSPACE }
+          # The py launcher would pick another Python than the one this job is about.
+          Get-Item C:\Windows\py.exe -ErrorAction SilentlyContinue | Rename-Item -NewName py.exe.off
+          python tests\stranger\walk.py ${{ matrix.how }} $from
+
+  update:
+    name: Update from 1.2.1, with keys in the box
+    if: github.event.repository.private  # 1.2.1 was never public
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - name: Install 1.2.1, make a box, update, open it
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cmd /c "gh api repos/$env:GITHUB_REPOSITORY/zipball/b697154 > $env:RUNNER_TEMP\old.zip"
+          Get-Item C:\Windows\py.exe -ErrorAction SilentlyContinue | Rename-Item -NewName py.exe.off
+          python tests\stranger\walk.py update $env:GITHUB_WORKSPACE $env:RUNNER_TEMP\old.zip
+
+  no-python-yet:
+    name: No Python yet, then python.org's install manager
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: powershell -ExecutionPolicy Bypass -File tests\stranger\no_python.ps1
+
+  plain-user:
+    name: A plain Windows account, with a space and an accent in its name
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: powershell -ExecutionPolicy Bypass -File tests\stranger\plain_user.ps1
+
+  tests:
+    name: The test suite, as the README says
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: python -m pip install -c constraints.txt -e ".[dev]"
+      - name: The windows, opened over and over in one process
+        env: {PYTEST_ADDOPTS: "--capture=sys"}  # so a crash inside Tk says why
+        run: |
+          $w = "tests/test_dialogs.py tests/test_scan_fixes_windows.py tests/test_five_fixes.py tests/test_brand.py".Split(" ")
+          python -m pytest -rf $w $w $w $w $w $w --keep-duplicates
+      - run: python -m pytest -rf
+        if: always()
+        env: {PYTEST_ADDOPTS: "--capture=sys"}
